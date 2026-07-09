@@ -1,655 +1,19 @@
-<!-- Low Brass Lessons - Home Page HTML Block (Redesigned) -->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
-<link href="https://fonts.googleapis.com/css2?family=Academico:wght@500;600;700&amp;family=Source+Sans+3:wght@400;600;700&amp;display=swap" rel="stylesheet">
-<style>
-  :root {
-    --mrm-font-heading:'Academico', Georgia, 'Times New Roman', serif;
-    --mrm-font-body:'Source Sans 3', Arial, Helvetica, sans-serif;
-  }
-
-  .mrm-home-redesign, .mrm-home-redesign * { box-sizing:border-box; }
-  .mrm-home-redesign{
-    --bg:#fbf8f2; --bg2:#f6f1e7; --surface:#fff; --text:#171512; --muted:#5f5851;
-    --line:#d9cfbe; --gold:#8e8155; --gold-dark:#6e643f; --gold-soft:#ede5d1;
-    --shadow:0 18px 40px rgba(25,22,18,.07);
-    width:100%; color:var(--text); background:var(--bg); font-family:'Source Sans 3', Arial, Helvetica, sans-serif; line-height:1.65;
-    -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
-  }
-  .mrm-home-redesign a, .mrm-home-redesign a:hover, .mrm-home-redesign a:focus, .mrm-home-redesign a:visited { text-decoration:none !important; }
-  .mrm-home-shell{ width:min(1160px, calc(100% - 32px)); margin:0 auto; }
-  .mrm-home-section{ padding:82px 0; }
-  .mrm-home-section--faq{ padding-top:42px; }
-  .mrm-home-redesign h1,.mrm-home-redesign h2,.mrm-home-redesign h3{ margin:0 0 12px; color:var(--text); line-height:1.06; font-weight:600; font-family:'Academico', Georgia, 'Times New Roman', serif; }
-  .mrm-home-redesign h1{ font-size:clamp(2rem, 4vw, 2.625rem); letter-spacing:-.02em; }
-  .mrm-home-redesign h2{ font-size:clamp(1.75rem, 3.5vw, 2rem); letter-spacing:-.018em; }
-  .mrm-home-redesign h3{ font-size:clamp(1.375rem, 2.8vw, 1.625rem); }
-  .mrm-home-redesign p{ margin:0 0 1.5rem; font-size:1rem; line-height:1.5; color:var(--muted); }
-  .mrm-home-kicker{
-    font-family:'Academico', Georgia, 'Times New Roman', serif;
-    display:inline-flex; align-items:center; gap:10px; padding:8px 14px; border-radius:999px;
-    background:rgba(255,255,255,.78); border:1px solid var(--line); box-shadow:var(--shadow);
-    font:700 .78rem/1 'Source Sans 3', Arial, Helvetica, sans-serif; letter-spacing:.16em; text-transform:uppercase; color:var(--gold);
-  }
-  .mrm-home-kicker:before{ content:""; width:8px; height:8px; border-radius:50%; background:var(--gold); opacity:.7; }
-  .mrm-home-btn-row{ display:flex; flex-wrap:wrap; gap:12px; margin-top:22px; }
-  .mrm-home-btn{
-    min-height:52px; display:inline-flex; align-items:center; justify-content:center; padding:0 22px; border-radius:999px;
-    border:1px solid transparent; font:700 1.125rem/1 'Source Sans 3', Arial, Helvetica, sans-serif; letter-spacing:.02em; transition:.2s ease;
-  }
-  .mrm-home-btn-primary{ background:var(--gold); color:#fff !important; }
-  .mrm-home-btn-primary:hover{ background:var(--gold-dark); transform:translateY(-1px); }
-  .mrm-home-btn-secondary{ border-color:var(--line); color:var(--text) !important; background:transparent; }
-  .mrm-home-btn-secondary:hover{ border-color:var(--gold); color:var(--gold-dark) !important; }
-
-  .mrm-home-hero{
-    position:relative; overflow:hidden;
-    background:linear-gradient(135deg, rgba(237,229,209,.82), rgba(255,255,255,.65) 46%, rgba(246,241,231,.96));
-    border-top:1px solid var(--line); border-bottom:1px solid var(--line);
-  }
-  .mrm-home-hero:before{
-    content:""; position:absolute; inset:auto -5% -120px auto; width:420px; height:420px; border-radius:50%;
-    background:radial-gradient(circle at center, rgba(142,129,85,.16), rgba(142,129,85,0) 70%);
-    pointer-events:none;
-  }
-  .mrm-home-hero-grid{
-    display:grid; grid-template-columns:1.18fr .82fr; gap:38px; align-items:center; padding:58px 0 72px;
-  }
-  .mrm-home-hero-copy{ position:relative; z-index:1; max-width:720px; }
-  .mrm-home-hero-copy .mrm-home-kicker{
-    font-family:'Academico', Georgia, 'Times New Roman', serif; margin-bottom:22px; }
-  .mrm-home-faq-head .mrm-home-kicker{
-    font-family:'Academico', Georgia, 'Times New Roman', serif; margin-bottom:18px; }
-  .mrm-home-lead{ font-size:1.16rem !important; max-width:62ch; }
-  .mrm-home-jump{
-    margin-top:26px; display:flex; flex-wrap:wrap; gap:10px;
-  }
-  .mrm-home-jump a{
-    padding:10px 14px; border-radius:999px; border:1px solid var(--line); background:#fff; color:var(--text) !important;
-    font:600 .88rem 'Source Sans 3', Arial, Helvetica, sans-serif; box-shadow:var(--shadow);
-  }
-  .mrm-home-jump a:hover{ border-color:var(--gold); color:var(--gold-dark) !important; }
-
-  .mrm-home-stage{
-    position:relative; min-height:520px; border-radius:32px; overflow:hidden;
-    background:linear-gradient(145deg, #d8cec0, #f2eadf 54%, #c8b8a4);
-    border:1px solid rgba(110,100,63,.22); box-shadow:var(--shadow);
-    padding:22px;
-  }
-  .mrm-home-stage-media{
-    position:absolute; inset:22px 22px 110px; border-radius:28px; overflow:hidden;
-    box-shadow:0 20px 42px rgba(23,21,18,.24);
-  }
-  .mrm-home-stage img{ width:100%; height:100%; object-fit:cover; display:block; border-radius:inherit; }
-  .mrm-home-stage-card{
-    position:absolute; right:22px; bottom:22px; width:min(90%, 380px);
-    padding:20px 22px; border-radius:20px; background:rgba(252,248,241,.94);
-    backdrop-filter:blur(8px); border:1px solid rgba(142,129,85,.24);
-    box-shadow:0 12px 28px rgba(23,21,18,.16);
-  }
-  .mrm-home-stage-card p:last-child{ margin-bottom:0; }
-
-  .mrm-home-signal{
-    margin-top:-34px; position:relative; z-index:2;
-  }
-  .mrm-home-signal-grid{
-    display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px;
-  }
-  .mrm-home-signal-card{
-    background:#fff; border:1px solid var(--line); border-radius:22px; padding:24px; box-shadow:var(--shadow);
-  }
-
-  .mrm-home-band{
-    padding:18px 0; border-top:1px solid var(--line); border-bottom:1px solid var(--line); background:var(--bg2);
-  }
-  .mrm-home-band-row{
-    display:grid; grid-template-columns:1.15fr .85fr; gap:24px; align-items:center;
-  }
-  .mrm-home-band p{ margin-bottom:0; }
-  .mrm-home-band-note{
-    background:#fff; border:1px solid var(--line); border-radius:18px; padding:16px 18px; box-shadow:var(--shadow);
-    font:600 .92rem/1.4 'Source Sans 3', Arial, Helvetica, sans-serif; color:var(--text);
-  }
-
-  .mrm-home-path-grid{
-    display:grid; grid-template-columns:1.08fr .92fr; gap:24px; align-items:stretch;
-  }
-  .mrm-home-offer-spacer{ height:10px; }
-  .mrm-home-feature{
-    background:#fff; border:1px solid var(--line); border-radius:28px; padding:30px; box-shadow:var(--shadow);
-  }
-  .mrm-home-feature-main{
-    background:linear-gradient(180deg, rgba(246,241,231,.72), #fff 42%);
-  }
-  .mrm-home-tag{
-    font-family:'Source Sans 3', Arial, Helvetica, sans-serif;
-    display:inline-block; margin-bottom:14px; padding:8px 12px; border-radius:999px; background:var(--gold-soft);
-    color:var(--gold-dark); font:700 .76rem 'Source Sans 3', Arial, Helvetica, sans-serif; letter-spacing:.08em; text-transform:uppercase;
-  }
-  .mrm-home-checks{ display:grid; gap:14px; margin-top:18px; }
-  .mrm-home-check{
-    display:grid; grid-template-columns:34px 1fr; gap:12px; align-items:start;
-  }
-  .mrm-home-check span{
-    width:34px; height:34px; border-radius:50%; background:var(--gold-soft); color:var(--gold-dark);
-    display:grid; place-items:center; font:700 1rem 'Source Sans 3', Arial, Helvetica, sans-serif;
-  }
-
-  .mrm-home-faq-wrap{
-    background:#fff; border:1px solid var(--line); border-radius:28px; box-shadow:var(--shadow); overflow:hidden;
-  }
-  .mrm-home-faq-head{
-    padding:30px 30px 16px; background:linear-gradient(180deg, rgba(246,241,231,.7), rgba(246,241,231,0));
-  }
-  .mrm-home-faq-item{ padding:22px 30px; border-top:1px solid var(--line); }
-  .mrm-home-faq-item h3{
-    margin-bottom:10px; display:flex; align-items:center; gap:12px;
-  }
-  .mrm-home-faq-item h3:before{
-    content:"Q"; width:28px; height:28px; border-radius:50%; background:var(--gold-soft); color:var(--gold-dark);
-    display:grid; place-items:center; font:700 .84rem 'Source Sans 3', Arial, Helvetica, sans-serif;
-  }
-
-  @media (max-width:1024px){
-    .mrm-home-section{ padding:68px 0; }
-    .mrm-home-section--faq{ padding-top:36px; }
-    .mrm-home-hero-grid{ grid-template-columns:minmax(0,1fr); gap:28px; padding:46px 0 58px; }
-    .mrm-home-band-row, .mrm-home-path-grid{ grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; }
-    .mrm-home-signal-grid{ grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
-    .mrm-home-stage{ min-height:420px; }
-    .mrm-home-signal{ margin-top:20px; }
-  }
-
-  @media (max-width:760px){
-    .mrm-home-shell{ width:min(1160px, calc(100% - 18px)); }
-
-    .mrm-home-section{
-      padding:28px 0;
-    }
-
-    .mrm-home-section--faq{
-      padding-top:18px;
-    }
-
-    .mrm-home-hero-grid{
-      gap:16px;
-      padding:20px 0 30px;
-    }
-
-    .mrm-home-btn-row{
-      gap:10px;
-      margin-top:18px;
-    }
-
-    .mrm-home-btn{
-      min-height:48px;
-      padding:0 16px;
-      font-size:1.125rem;
-      border-radius:16px;
-      width:100%;
-      justify-content:center;
-      white-space:nowrap;
-    }
-
-    .mrm-home-jump{
-      margin-top:100px;
-      margin-bottom:0;
-      padding:0;
-      gap:10px;
-      display:grid;
-      grid-template-columns:repeat(3,minmax(0,1fr));
-      align-items:start;
-      overflow:visible;
-      scroll-snap-type:none;
-      -webkit-overflow-scrolling:auto;
-    }
-
-    .mrm-home-jump a{
-      padding:10px 8px;
-      font-size:.76rem;
-      line-height:1.1;
-      border-radius:14px;
-      text-align:center;
-      white-space:nowrap;
-      min-height:42px;
-      display:flex;
-      align-items:flex-start;
-      justify-content:center;
-      scroll-snap-align:none;
-    }
-
-    .mrm-home-stage{
-      min-height:360px;
-      border-radius:26px;
-      padding:14px;
-      box-shadow:0 18px 40px rgba(25,22,18,.12);
-    }
-
-    .mrm-home-stage-media{
-      inset:14px 14px 104px;
-      border-radius:20px;
-    }
-
-    .mrm-home-stage-card{
-      left:14px;
-      right:14px;
-      bottom:14px;
-      width:auto;
-      padding:16px;
-      border-radius:18px;
-      backdrop-filter:blur(12px);
-    }
-
-
-    .mrm-home-band-row,
-    .mrm-home-path-grid{
-      display:grid;
-      grid-template-columns:1fr;
-      gap:14px;
-      overflow:visible;
-      scroll-snap-type:none;
-      -webkit-overflow-scrolling:auto;
-      padding-bottom:0;
-    }
-
-    .mrm-home-signal-card{
-      scroll-snap-align:start;
-      border-radius:20px;
-      padding:18px;
-      box-shadow:0 10px 24px rgba(25,22,18,.07);
-      width:100%;
-      max-width:100%;
-      overflow:hidden;
-      word-break:normal;
-    }
-
-    .mrm-home-signal-card h3,
-    .mrm-home-signal-card p{
-      word-break:normal;
-      overflow-wrap:break-word;
-      white-space:normal;
-    }
-
-    .mrm-home-signal-card h3{
-      margin-bottom:10px;
-    }
-
-    .mrm-home-signal-card p:last-child{
-      margin-bottom:0;
-    }
-
-    .mrm-home-band-row > *,
-    .mrm-home-path-grid > *{
-      scroll-snap-align:start;
-    }
-
-    .mrm-home-signal-card,
-    .mrm-home-feature{
-      border-radius:20px;
-      padding:18px;
-      box-shadow:0 10px 24px rgba(25,22,18,.07);
-    }
-
-    .mrm-home-faq-wrap{
-      border-radius:24px;
-      overflow:hidden;
-      box-shadow:0 16px 34px rgba(25,22,18,.09);
-    }
-
-    .mrm-home-faq-head{
-      padding:20px 18px 10px;
-    }
-
-    .mrm-home-faq-item{
-      padding:16px 18px;
-    }
-  }
-
-  @media (max-width:560px){
-    .mrm-home-redesign p{
-      font-size:1rem;
-      line-height:1.58;
-      margin-bottom:1.2rem;
-    }
-
-
-    .mrm-home-jump a{
-      white-space:nowrap;
-    }
-  }
-
-@media (min-width:821px){
-  .mrm-pocket-mobile-stack,
-  .mrm-sheet-features-mobile-stack{
-    display:none !important;
-  }
-}
-
-@media (max-width:820px){
-  .mrm-pocket-desktop,
-  .mrm-sheet-features-desktop{
-    display:none !important;
-  }
-
-  .mrm-pocket-mobile-stack,
-  .mrm-sheet-features-mobile-stack{
-    display:block;
-    margin:0;
-    padding:0;
-  }
-
-  #mrm-about-standards{
-    overflow:visible !important;
-  }
-
-  #mrm-about-standards .mrm-about-panel{
-    background:transparent;
-    border:none;
-    box-shadow:none;
-    margin:0;
-    overflow:visible !important;
-  }
-
-  #mrm-about-standards .mrm-about-panel-head{
-    padding:18px 18px 8px;
-  }
-
-  #mrm-about-standards .mrm-about-panel-body{
-    padding:0 18px 0;
-    overflow:visible !important;
-  }
-
-  .mrm-sheet-card{
-    overflow:visible !important;
-  }
-}
-@media (min-width:761px){
-  .mrm-mobile-deck-block,
-  .mrm-home-mobile-intro{
-    display:none !important;
-  }
-}
-
-@media (max-width:760px){
-  .mrm-home-hero-grid,
-  .mrm-home-signal{
-    display:none !important;
-  }
-
-  .mrm-home-mobile-intro{
-    display:block;
-    margin:0 0 20px;
-  }
-
-  .mrm-home-mobile-intro-card{
-    border-radius:24px;
-    background:#fff;
-    border:1px solid var(--line);
-    box-shadow:0 18px 40px rgba(25,22,18,.14);
-    overflow:hidden;
-  }
-
-  .mrm-home-mobile-intro .mrm-mobile-deck-card__inner{
-    background:#fff;
-  }
-
-  .mrm-mobile-deck-block{
-    display:block;
-    margin:0 0 24px;
-    padding:0;
-  }
-
-  .mrm-mobile-deck-scroll{
-    position:relative;
-    height:auto !important;
-  }
-
-  .mrm-mobile-deck-sticky{
-    position:relative;
-    top:auto;
-  }
-
-  .mrm-mobile-deck-stage{
-    position:relative;
-    width:100%;
-    min-height:0;
-    overflow:visible;
-    perspective:1400px;
-    touch-action:pan-y;
-    padding-bottom:0;
-  }
-
-  .mrm-home-swipe-cue{
-    position:absolute;
-    left:50%;
-    bottom:0;
-    transform:translate(-50%, 50%);
-    z-index:6;
-    display:inline-flex;
-    align-items:center;
-    justify-content:center;
-    gap:10px;
-    padding:8px 14px;
-    border-radius:999px;
-    background:rgba(255,255,255,.96);
-    border:1px solid rgba(190,166,120,.30);
-    box-shadow:0 10px 24px rgba(25,22,18,.14);
-    backdrop-filter:blur(6px);
-    -webkit-backdrop-filter:blur(6px);
-    pointer-events:none;
-    opacity:1;
-    transition:opacity 220ms ease, transform 220ms ease;
-    white-space:nowrap;
-  }
-
-  .mrm-home-swipe-cue.is-hidden{
-    opacity:0;
-    transform:translate(-50%, calc(50% + 6px));
-  }
-
-  .mrm-home-swipe-cue__track{
-    display:flex;
-    align-items:center;
-    gap:0;
-  }
-
-  .mrm-home-swipe-cue__arrow{
-    position:relative;
-    display:block;
-    width:16px;
-    height:10px;
-    margin-right:-3px;
-  }
-
-  .mrm-home-swipe-cue__arrow:last-child{
-    margin-right:0;
-  }
-
-  .mrm-home-swipe-cue__arrow::before,
-  .mrm-home-swipe-cue__arrow::after{
-    content:"";
-    position:absolute;
-    left:0;
-    width:10px;
-    height:2px;
-    border-radius:999px;
-    background:linear-gradient(90deg,#c7ab7d 0%, #9d7747 100%);
-    transform-origin:left center;
-  }
-
-  .mrm-home-swipe-cue__arrow::before{
-    top:1px;
-    transform:rotate(-35deg);
-  }
-
-  .mrm-home-swipe-cue__arrow::after{
-    bottom:1px;
-    transform:rotate(35deg);
-  }
-
-  .mrm-home-swipe-cue__arrow--trail{
-    animation:mrmHomeSwipeCueArrowTrail 1.4s ease-in-out infinite;
-  }
-
-  .mrm-home-swipe-cue__arrow--trail:nth-child(2){
-    animation-delay:.12s;
-  }
-
-  .mrm-home-swipe-cue__arrow--trail:nth-child(3){
-    animation-delay:.24s;
-  }
-
-  .mrm-home-swipe-cue__label{
-    font-size:.72rem;
-    font-weight:700;
-    letter-spacing:.08em;
-    text-transform:uppercase;
-    color:#8f6a3d;
-    line-height:1;
-  }
-
-  @keyframes mrmHomeSwipeCueArrowTrail{
-    0%, 100%{
-      transform:translateX(0);
-      opacity:.38;
-    }
-    50%{
-      transform:translateX(-8px);
-      opacity:1;
-    }
-  }
-
-  .mrm-mobile-deck-card{
-    position:absolute;
-    inset:0;
-    width:100%;
-    min-height:0;
-    box-sizing:border-box;
-    border-radius:24px;
-    background:#fff;
-    border:1px solid var(--line);
-    box-shadow:0 18px 40px rgba(25,22,18,.14);
-    overflow:hidden;
-    backface-visibility:hidden;
-    transform-origin:center center;
-    opacity:0;
-    pointer-events:none;
-    will-change:transform, opacity;
-  }
-
-  .mrm-mobile-deck-card.is-active{
-    opacity:1;
-    pointer-events:auto;
-    z-index:3;
-  }
-
-  .mrm-mobile-deck-card.is-before,
-  .mrm-mobile-deck-card.is-after{
-    z-index:1;
-  }
-
-  .mrm-mobile-deck-card__inner{
-    box-sizing:border-box;
-    height:auto;
-    min-height:0;
-    padding:18px 16px 20px;
-    display:flex;
-    flex-direction:column;
-    justify-content:flex-start;
-    background:#fff;
-  }
-
-  .mrm-mobile-deck-card__inner--home{
-    justify-content:flex-start;
-  }
-
-  .mrm-mobile-deck-card__inner .mrm-home-btn-row{
-    display:grid;
-    gap:10px;
-    margin-top:14px;
-  }
-
-  .mrm-mobile-deck-card__inner .mrm-home-btn{
-    width:100%;
-    justify-content:center;
-  }
-
-  .mrm-mobile-deck-card__inner .mrm-home-jump{
-    margin-top:14px;
-    display:grid;
-    grid-template-columns:repeat(3,minmax(0,1fr));
-    gap:8px;
-  }
-
-  .mrm-mobile-deck-card__inner .mrm-home-jump a{
-    padding:10px 8px;
-    font-size:.76rem;
-    line-height:1.1;
-    border-radius:14px;
-    text-align:center;
-    white-space:normal;
-    min-height:42px;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-  }
-
-  .mrm-mobile-deck-card__inner .mrm-home-kicker{
-    display:inline-block;
-    margin-bottom:8px;
-  }
-
-  .mrm-mobile-deck-card__inner h2,
-  .mrm-mobile-deck-card__inner h3{
-    margin:0 0 10px;
-  }
-
-  .mrm-mobile-deck-card__inner p:last-child{
-    margin-bottom:0;
-  }
-}
-/* =========================================================
-   MRM Unified Typography Patch
-   Heading: Academico
-   Body/UI: Source Sans 3
-   ========================================================= */
-
-.mrm-home-redesign,
-.mrm-home-redesign *,
-.mrm-home-redesign button,
-.mrm-home-redesign input,
-.mrm-home-redesign select,
-.mrm-home-redesign textarea {
-  font-family: var(--mrm-font-body) !important;
-}
-
-.mrm-home-redesign h1,
-.mrm-home-redesign h2,
-.mrm-home-redesign h3,
-.mrm-home-redesign .headline,
-.mrm-home-redesign .section-title {
-  font-family: var(--mrm-font-heading) !important;
-}
-
-</style>
-
 <div class="mrm-home-redesign">
   <section class="mrm-home-hero">
     <div class="mrm-home-shell mrm-home-hero-grid">
       <div class="mrm-home-hero-copy">
         <span class="mrm-home-kicker">Low Brass Lessons</span>
-        <h1>We are Building Love for Music</h1>
+        <h1>Online and In-Person Low Brass Lessons</h1>
         <p class="mrm-home-lead">
-          Low Brass Lessons is designed to provide personalized instruction for students and families who seek the highest quality musical education. Through our one-on-one lessons with a variety of instructors, thoughtfully-constructed curriculum, and flexible scheduling system, our students have the best opportunity to develop a stronger and long-lasting connection to music.
+          Low Brass Lessons helps trombone, euphonium, and tuba students grow through personalized private instruction. Students can choose online or in-person lessons based on their location, goals, and schedule.
         </p>
         <p class="mrm-home-lead">
-          Enrolling in our private lessons helps provide personal guidance that meets the students where they are, at any point of their development. Our curriculum is designed to begin from early middle school, and prepares students up through late high school, giving them all of the skills they need to pursue a high level of achievement in music. Whether a student is preparing ensemble music, building technique, developing confidence, Low Brass Lessons will provide the structured approach
-that you need.
+          Each lesson is built around the student’s current level. Whether your student is preparing school music, building technique, developing confidence, or working toward auditions, our instructors provide a clear path for long-term musical growth.
         </p>
 
         <div class="mrm-home-btn-row">
-          <a class="mrm-home-btn mrm-home-btn-primary" href="/calendar/">Book Private Lessons</a>
-          <a class="mrm-home-btn mrm-home-btn-secondary" href="/about/">Learn More</a>
+          <a class="mrm-home-btn mrm-home-btn-primary" href="/calendar/">Schedule Private Lessons</a>
+          <a class="mrm-home-btn mrm-home-btn-secondary" href="/about/">About Low Brass Lessons</a>
         </div>
 
         <div class="mrm-home-jump">
@@ -677,17 +41,17 @@ that you need.
       <div class="mrm-home-mobile-intro-card">
         <div class="mrm-mobile-deck-card__inner mrm-mobile-deck-card__inner--home">
           <span class="mrm-home-kicker">Low Brass Lessons</span>
-          <h2>We Are Building Love For Music</h2>
+          <h2>Low Brass Lessons That Fit Your Student</h2>
           <p class="mrm-home-lead">
-            Low Brass Lessons is designed to provide personalized low brass instruction for students and families who want the highest quality educational experience. Through one-on-one lessons, thoughtful curriculum, flexible scheduling, and multiple instructor options our students have the opportunity to build a more meaningful connection to music.
+            Students learn best when lessons feel personal, clear, and encouraging. Low Brass Lessons gives families access to private instruction for trombone, euphonium, and tuba students.
           </p>
           <p class="mrm-home-lead">
-            Private lessons provide personal guidance that meets the student where they're at. Our curriculum spans from early middle school through advanced high school and follows a learn at your own pace model. Whether your student is preparing ensemble music, building technique, developing confidence, or looking for a more structured approach to improvement, we're certain that Low Brass Lessons is the right place for you.
+            Lessons can support school ensemble music, solo preparation, fundamentals, confidence, and long-term musical development. As a result, each student receives instruction that matches their goals and pace.
           </p>
 
           <div class="mrm-home-btn-row">
-            <a class="mrm-home-btn mrm-home-btn-primary" href="/calendar/">Book Private Lessons</a>
-            <a class="mrm-home-btn mrm-home-btn-secondary" href="/about/">Learn More</a>
+            <a class="mrm-home-btn mrm-home-btn-primary" href="/calendar/">Schedule Private Lessons</a>
+            <a class="mrm-home-btn mrm-home-btn-secondary" href="/about/">About Low Brass Lessons</a>
           </div>
 
           <div class="mrm-home-jump">
@@ -725,16 +89,16 @@ that you need.
 
             <article class="mrm-mobile-deck-card">
               <div class="mrm-mobile-deck-card__inner">
-                <h3>What makes this studio unique?</h3>
+                <h3>Structured Low Brass Curriculum</h3>
                 <p>
-                  Low Brass Lessons has developed an exclusive modern curriculum for our students, specifically targeting the needs of low brass musicians.
+                  Low Brass Lessons uses a <a href="/curriculum/">structured low brass curriculum</a> to support trombone, euphonium, and tuba students with clear goals, flexible pacing, and skill-focused musical development.
                 </p>
               </div>
             </article>
 
             <article class="mrm-mobile-deck-card">
               <div class="mrm-mobile-deck-card__inner">
-                <h3>Who is this for?</h3>
+                <h3>Who These Lessons Help</h3>
                 <p>
                   Families and students looking to develop a strong skill set and build a lasting connection to music through performance.
                 </p>
@@ -755,14 +119,13 @@ that you need.
           </p>
         </div>
         <div class="mrm-home-signal-card">
-          <h3>What makes this studio unique?</h3>
+          <h3>Structured Low Brass Curriculum</h3>
           <p>
-            Low Brass Lessons has developed an exclusive modern curriculum for our students,
-specifically targeting the needs of low brass musicians.
+            Low Brass Lessons uses a <a href="/curriculum/">structured low brass curriculum</a> to support trombone, euphonium, and tuba students with clear goals, flexible pacing, and skill-focused musical development.
           </p>
         </div>
         <div class="mrm-home-signal-card">
-          <h3>Who is this for?</h3>
+          <h3>Who These Lessons Help</h3>
           <p>
             Families and students looking to develop a strong skill set and build a lasting connection to music through performance.
           </p>
@@ -777,7 +140,7 @@ specifically targeting the needs of low brass musicians.
       <div class="mrm-home-path-grid">
         <div class="mrm-home-offer-stack"><div class="mrm-home-offer-spacer" aria-hidden="true"></div><div class="mrm-home-feature mrm-home-feature-main">
           <span class="mrm-home-tag">Primary Offer</span>
-          <h2>Private Lessons</h2>
+          <h2>Private Low Brass Lessons</h2>
           <p>
             Book a free consultation and schedule your first lesson with one of our many instructors, ready to guide your student through their musical development.
           </p>
@@ -796,14 +159,14 @@ specifically targeting the needs of low brass musicians.
             </div>
           </div>
           <div class="mrm-home-btn-row">
-            <a class="mrm-home-btn mrm-home-btn-primary" href="/calendar/">Book a Lesson</a>
-            <a class="mrm-home-btn mrm-home-btn-secondary" href="/about/">More Information</a>
+            <a class="mrm-home-btn mrm-home-btn-primary" href="/calendar/">Book a Low Brass Lesson</a>
+            <a class="mrm-home-btn mrm-home-btn-secondary" href="/about/">How Lessons Work</a>
           </div>
         </div></div>
 
         <div class="mrm-home-offer-stack"><div class="mrm-home-offer-spacer" aria-hidden="true"></div><div class="mrm-home-feature">
           <span class="mrm-home-tag">Supporting Offer</span>
-          <h2>Sheet Music &amp; Developmental Resources</h2>
+          <h2>Low Brass Sheet Music &amp; Student Resources</h2>
           <p>
             Original pieces and supplementary exercises curated specifically for low brass performers to develop expertise in performance and musical expression.
           </p>
@@ -811,7 +174,7 @@ specifically targeting the needs of low brass musicians.
             Each individual piece is geared towards establishing a specific set of skills, creating a library ready for any developmental needs your student might have.
           </p>
           <div class="mrm-home-btn-row">
-            <a class="mrm-home-btn mrm-home-btn-secondary" href="/sheet-music/">Browse Sheet Music</a>
+            <a class="mrm-home-btn mrm-home-btn-secondary" href="/sheet-music/">Browse Low Brass Sheet Music</a>
           </div>
         </div></div>
       </div>
@@ -823,7 +186,7 @@ specifically targeting the needs of low brass musicians.
       <div class="mrm-home-faq-wrap">
         <div class="mrm-home-faq-head">
           <span class="mrm-home-kicker">Questions families ask</span>
-          <h2>Helpful Answers Before Booking.</h2>
+          <h2>Low Brass Lesson FAQs</h2>
         </div>
 
         <div class="mrm-home-faq-item">
@@ -836,7 +199,7 @@ specifically targeting the needs of low brass musicians.
         <div class="mrm-home-faq-item">
           <h3>What does a student typically work on in lessons?</h3>
           <p>
-            Lessons include targeted development of school repertoire, solo music, audition preparation, and foundational skills and materials.
+            Lessons include school repertoire, solo music, audition preparation, fundamentals, and musicianship. Families can also explore helpful music education resources from the <a href="https://nafme.org/" target="_blank" rel="noopener">National Association for Music Education</a>.
           </p>
         </div>
 
@@ -857,250 +220,3 @@ specifically targeting the needs of low brass musicians.
     </div>
   </section>
 </div>
-
-<script data-cfasync="false" data-no-optimize="1" data-no-defer="1" data-no-minify="1">
-function () {
-  var mobileQuery = window.matchMedia('(max-width:760px)');
-  var decks = Array.prototype.slice.call(document.querySelectorAll('.mrm-home-swipe-deck[data-mrm-mobile-deck]'));
-  if(!decks.length) return;
-
-  function clamp(value, min, max){
-    return Math.min(max, Math.max(min, value));
-  }
-
-  function getCards(deck){
-    return Array.prototype.slice.call(deck.querySelectorAll('.mrm-mobile-deck-card'));
-  }
-
-  function updateSwipeCue(deck){
-    var cue = deck.querySelector('.mrm-home-swipe-cue');
-    var cards = getCards(deck);
-    var activeIndex = Number(deck.dataset.activeIndex || 0);
-    if(!cue || !cards.length) return;
-
-    if(activeIndex >= cards.length - 1){
-      cue.classList.add('is-hidden');
-    } else {
-      cue.classList.remove('is-hidden');
-    }
-  }
-
-  function clearCardState(card){
-    card.classList.remove('is-active', 'is-before', 'is-after');
-    card.style.transition = '';
-  }
-
-  function setCardInstant(card, transform, opacity, zIndex){
-    card.style.transform = transform;
-    card.style.opacity = opacity;
-    card.style.zIndex = zIndex;
-  }
-
-  function measureDeck(deck){
-    var stage = deck.querySelector('.mrm-mobile-deck-stage');
-    var cards = getCards(deck);
-    if(!stage || !cards.length) return;
-
-    var maxHeight = 0;
-
-    cards.forEach(function(card){
-      clearCardState(card);
-      card.style.visibility = 'hidden';
-      card.style.position = 'absolute';
-      card.style.inset = '0';
-      card.style.opacity = '1';
-      card.style.transform = 'rotateY(0deg) translate3d(0,0,0)';
-      maxHeight = Math.max(maxHeight, Math.ceil(card.scrollHeight || card.offsetHeight || 0));
-    });
-
-    stage.style.height = maxHeight + 'px';
-
-    cards.forEach(function(card){
-      card.style.visibility = '';
-    });
-  }
-
-  function applyRestingState(deck){
-    var cards = getCards(deck);
-    var activeIndex = Number(deck.dataset.activeIndex || 0);
-
-    cards.forEach(function(card, index){
-      clearCardState(card);
-
-      if(index === activeIndex){
-        card.classList.add('is-active');
-        setCardInstant(card, 'rotateY(0deg) translate3d(0,0,0)', '1', '3');
-      } else if(index < activeIndex){
-        card.classList.add('is-before');
-        setCardInstant(card, 'rotateY(-90deg) translate3d(-18px,0,0)', '0', '1');
-      } else {
-        card.classList.add('is-after');
-        setCardInstant(card, 'rotateY(90deg) translate3d(18px,0,0)', '0', '1');
-      }
-    });
-
-    updateSwipeCue(deck);
-  }
-
-  function animateTo(deck, newIndex, direction){
-    var cards = getCards(deck);
-    var currentIndex = Number(deck.dataset.activeIndex || 0);
-
-    if(deck.dataset.animating === 'true') return;
-    if(newIndex === currentIndex) return;
-    if(newIndex < 0 || newIndex >= cards.length) return;
-
-    var currentCard = cards[currentIndex];
-    var nextCard = cards[newIndex];
-    if(!currentCard || !nextCard) return;
-
-    deck.dataset.animating = 'true';
-
-    cards.forEach(function(card){
-      clearCardState(card);
-    });
-
-    currentCard.style.transition = 'transform 420ms ease, opacity 420ms ease';
-    nextCard.style.transition = 'transform 420ms ease, opacity 420ms ease';
-
-    if(direction === 'forward'){
-      currentCard.classList.add('is-active');
-      nextCard.classList.add('is-active');
-
-      setCardInstant(currentCard, 'rotateY(0deg) translate3d(0,0,0)', '1', '3');
-      setCardInstant(nextCard, 'rotateY(90deg) translate3d(18px,0,0)', '0', '2');
-
-      requestAnimationFrame(function(){
-        requestAnimationFrame(function(){
-          currentCard.style.transform = 'rotateY(-90deg) translate3d(-18px,0,0)';
-          currentCard.style.opacity = '0';
-
-          nextCard.style.transform = 'rotateY(0deg) translate3d(0,0,0)';
-          nextCard.style.opacity = '1';
-        });
-      });
-    } else {
-      currentCard.classList.add('is-active');
-      nextCard.classList.add('is-active');
-
-      setCardInstant(currentCard, 'rotateY(0deg) translate3d(0,0,0)', '1', '3');
-      setCardInstant(nextCard, 'rotateY(-90deg) translate3d(-18px,0,0)', '0', '2');
-
-      requestAnimationFrame(function(){
-        requestAnimationFrame(function(){
-          currentCard.style.transform = 'rotateY(90deg) translate3d(18px,0,0)';
-          currentCard.style.opacity = '0';
-
-          nextCard.style.transform = 'rotateY(0deg) translate3d(0,0,0)';
-          nextCard.style.opacity = '1';
-        });
-      });
-    }
-
-    window.setTimeout(function(){
-      deck.dataset.activeIndex = String(newIndex);
-      deck.dataset.animating = 'false';
-      applyRestingState(deck);
-    }, 430);
-  }
-
-  function bindSwipe(deck){
-    var stage = deck.querySelector('.mrm-mobile-deck-stage');
-    var cards = getCards(deck);
-    if(!stage || !cards.length) return;
-
-    var startX = 0;
-    var startY = 0;
-    var tracking = false;
-
-    stage.addEventListener('touchstart', function(event){
-      if(!mobileQuery.matches) return;
-      if(!event.touches || !event.touches.length) return;
-
-      var touch = event.touches[0];
-      startX = touch.clientX;
-      startY = touch.clientY;
-      tracking = true;
-    }, { passive:true });
-
-    stage.addEventListener('touchend', function(event){
-      if(!mobileQuery.matches) return;
-      if(!tracking) return;
-      if(!event.changedTouches || !event.changedTouches.length) return;
-
-      tracking = false;
-
-      var touch = event.changedTouches[0];
-      var dx = touch.clientX - startX;
-      var dy = touch.clientY - startY;
-
-      var absX = Math.abs(dx);
-      var absY = Math.abs(dy);
-
-      if(absX < 40) return;
-      if(absX <= absY) return;
-
-      var currentIndex = Number(deck.dataset.activeIndex || 0);
-
-      if(dx < 0){
-        animateTo(deck, clamp(currentIndex + 1, 0, cards.length - 1), 'forward');
-      } else {
-        animateTo(deck, clamp(currentIndex - 1, 0, cards.length - 1), 'backward');
-      }
-    }, { passive:true });
-  }
-
-  function initDeck(deck){
-    if(!mobileQuery.matches){
-      var cards = getCards(deck);
-      var stage = deck.querySelector('.mrm-mobile-deck-stage');
-      var cue = deck.querySelector('.mrm-home-swipe-cue');
-
-      if(stage){
-        stage.style.height = '';
-      }
-
-      if(cue){
-        cue.classList.remove('is-hidden');
-      }
-
-      cards.forEach(function(card){
-        card.classList.remove('is-active', 'is-before', 'is-after');
-        card.style.transform = '';
-        card.style.opacity = '';
-        card.style.zIndex = '';
-        card.style.transition = '';
-        card.style.visibility = '';
-      });
-
-      return;
-    }
-
-    if(!deck.dataset.bound){
-      deck.dataset.bound = 'true';
-      deck.dataset.activeIndex = '0';
-      deck.dataset.animating = 'false';
-      bindSwipe(deck);
-    }
-
-    measureDeck(deck);
-    applyRestingState(deck);
-  }
-
-  function initAll(){
-    decks.forEach(initDeck);
-  }
-
-  window.addEventListener('resize', initAll);
-  window.addEventListener('orientationchange', initAll);
-  window.addEventListener('load', initAll);
-
-  if(mobileQuery.addEventListener){
-    mobileQuery.addEventListener('change', initAll);
-  } else if(mobileQuery.addListener){
-    mobileQuery.addListener(initAll);
-  }
-
-  initAll();
-})();
-</script>
